@@ -29,6 +29,29 @@ module Calc_Top(
     input wire        dp
     );
     
+    reg [3:0] scan_hex;
+    reg [3:0] last_key0;
+    reg [3:0] last_key1;
+    reg [3:0] last_key2;
+    reg [3:0] last_key3;
+    reg [3:0] last_key4;
+    reg [3:0] last_key5;
+    
+    reg key_press;
+    
     // button debounce instantiation
+    Keypad keypad (.pmod_port(JB),.clk(clk),.clear(btnC));
+    /*
+    How to get buttons:
+    - scan_hex is the last press, and last_key 0-5 are the 6 keys pressed previous to that
+    - whatever option you select, the hex code stored will be the exact digit displayed on the keypad
+    - Numbers should be constructed before an operation is performed
+    */
+    
+    
+    
     //operation instantiation
+    //cla_32 dut (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
+    cla_32 adder_32 ();
+    
 endmodule

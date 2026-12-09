@@ -31,7 +31,7 @@ module Keypad(
     output reg [3:0] last_key3,
     output reg [3:0] last_key4,
     output reg [3:0] last_key5,
-    output reg key_press,
+    output reg key_press,      //was a key pressed?
     output reg [15:0] scanr,
     output col_clk
     );
