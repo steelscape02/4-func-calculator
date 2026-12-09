@@ -30,7 +30,7 @@ module Calc_Top(
     );
 
     
-    wire [3:0] sel_opp, disp_opp;
+    wire [3:0] disp_opp;
     wire [15:0] num_1, num_2;
     wire [31:0] product;
     
@@ -56,7 +56,7 @@ module Calc_Top(
     
     
     //operation instantiation
-    opperator_top u_opp_select (.clk(clk), .sel_opp(sel_opp), .num_1(num_1), 
+    opperator_top u_opp_select (.clk(clk), .sel_opp(scan_hex), .num_1(num_1), 
                                 .num_2(num_2), .product(product), .disp_opp(disp_opp));
     
     //cla_32 dut (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
