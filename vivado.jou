@@ -1,0 +1,36 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Dec  8 12:12:51 2026
+# Process ID         : 14728
+# Current directory  : C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent36608 C:\Users\mtama\OneDrive\Documents\GitHub\4-func-calculator\4-func-calculator.xpr
+# Log file           : C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/vivado.log
+# Journal file       : C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator\vivado.jou
+# Running On         : MSI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700H
+# CPU Frequency      : 2688 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16866 MB
+# Swap memory        : 9126 MB
+# Total Virtual      : 25993 MB
+# Available Virtual  : 4134 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.xpr
+update_compile_order -fileset sources_1
+close [ open C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/divider.v w ]
+add_files C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/divider.v
+update_compile_order -fileset sources_1
+close [ open C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/opperator_top.v w ]
+add_files C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/opperator_top.v
+update_compile_order -fileset sources_1
+close [ open C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/multiplier.v w ]
+add_files C:/Users/mtama/OneDrive/Documents/GitHub/4-func-calculator/4-func-calculator.srcs/sources_1/new/multiplier.v
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
