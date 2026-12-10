@@ -33,7 +33,7 @@ module input_handler #(
     output reg [MAX_DIGITS-1:0] b
     );
     wire backspace;
-    reg [MAX_DIGITS-1:0] number;
+    wire [MAX_DIGITS-1:0] number;
     reg phase;
     
     num_builder builder (

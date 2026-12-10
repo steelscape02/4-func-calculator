@@ -28,16 +28,16 @@ module Calc_Top(
     input wire [3:0]  an,
     input wire        dp
     );
-    reg [1:0] operator;
-    reg [15:0] a;
-    reg [15:0] b;
+    wire [1:0] operator;
+    wire [15:0] a;
+    wire [15:0] b;
 
     
     wire [3:0] disp_opp;
     wire [15:0] num_1, num_2;
     wire [31:0] product;
     
-    reg [3:0] scan_hex;
+    wire [3:0] scan_hex;
 //    reg [3:0] last_key0;
 //    reg [3:0] last_key1;
 //    reg [3:0] last_key2;
@@ -45,7 +45,7 @@ module Calc_Top(
 //    reg [3:0] last_key4;
 //    reg [3:0] last_key5;
     
-    reg key_press;
+    wire key_press;
     
     // button debounce instantiation
     Keypad keypad (
