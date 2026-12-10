@@ -46,6 +46,7 @@ module Calc_Top(
 //    reg [3:0] last_key5;
     
     reg key_press_d;
+    // create a pulse from the keypress
     always @(posedge clk) key_press_d <= key_press;
     
     wire key_pulse = key_press & ~key_press_d;   // 1 clk wide, once per physical press
