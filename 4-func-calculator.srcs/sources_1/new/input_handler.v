@@ -36,6 +36,9 @@ module input_handler #(
     wire [MAX_DIGITS-1:0] number;
     reg phase;
     
+    assign backspace = key_valid && (key == 4'hE);
+    wire is_operator = key_valid && (key >= 4'hA) && (key <= 4'hD);
+    
     num_builder builder (
         .clk(clk),
         .rst(rst),
@@ -47,8 +50,7 @@ module input_handler #(
        
     //operator and backspace handling
     
-    assign backspace = key_valid && (key == 4'hE);
-    wire is_operator = key_valid && (key >= 4'hA) && (key <= 4'hD);
+    
     
     /* Operator coding: 0 ADD, 1 SUB, 2 DIV, 3 MUL */
     always @(posedge clk) begin

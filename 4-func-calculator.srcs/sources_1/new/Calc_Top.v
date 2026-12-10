@@ -105,7 +105,6 @@ module Calc_Top(
     
     //operation instantiation
         
-    cla_32 adder_32 (.a(a), .b(b), .cin(1'b0), .sum(adder_out));
     //opperator_top u_opp_select (.clk(clk), .sel_opp(scan_hex), .num_1(num_1), 
     //                            .num_2(num_2), .product(product), .disp_opp(disp_opp));
     multiplier mult_32 (.clk(clk), .num_1(a), .num_2(b), .final_product(mul_out)); 
