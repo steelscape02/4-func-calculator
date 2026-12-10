@@ -72,7 +72,6 @@ module input_handler #(
                 phase <= 1'b1;   // A is now frozen, start building B
             end
         end
-    end
 end
         
 endmodule
