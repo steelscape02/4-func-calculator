@@ -29,7 +29,8 @@ module Calc_Top(
     input wire        dp
     );
     reg [1:0] operator;
-    reg [15:0] operand;
+    reg [15:0] a;
+    reg [15:0] b;
 
     
     wire [3:0] disp_opp;
@@ -75,16 +76,35 @@ module Calc_Top(
         .key(scan_hex),
         .key_valid(key_press),
         .operator(operator),
-        .number(operand)
+        .a(a),
+        .b(b)
     );
     
+    reg [15:0] result;
+    wire [15:0] adder_out, sub_out, mul_out, div_out;
+    wire submit;
+    assign submit = key_press && (scan_hex == 4'hF);
+    
+    // operation select MUX
+    always @ (posedge clk) begin
+        if(submit) begin
+            case(operator)
+                2'b00 : result <= adder_out;
+                2'b01 : result <= sub_out;
+                2'b10 : result <= mul_out;
+                2'b11 : result <= div_out;
+                default : ; 
+            endcase
+        end
+        
+        
+    end
     
     //operation instantiation
     opperator_top u_opp_select (.clk(clk), .sel_opp(scan_hex), .num_1(num_1), 
                                 .num_2(num_2), .product(product), .disp_opp(disp_opp));
-    
-    //cla_32 dut (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
-    
-    cla_32 adder_32 ();
+        
+    cla_32 adder_32 (.a(a), .b(b), .cin(0), .sum(adder_out));
+    Subtract32bit subtract_32 (.a(a), .b(b), .diff(sub_out));
     
 endmodule

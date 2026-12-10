@@ -28,11 +28,13 @@ module input_handler #(
     input wire [3:0] key,
     input wire key_valid,
     output reg [1:0] operator,
+    output reg ready,
     output reg [MAX_DIGITS-1:0] a,
     output reg [MAX_DIGITS-1:0] b
     );
     wire backspace;
     reg [MAX_DIGITS-1:0] number;
+    reg phase;
     
     num_builder builder (
         .clk(clk),
@@ -45,25 +47,31 @@ module input_handler #(
     //operator and backspace handling
     
     assign backspace = key_valid && (key == 4'hE);
+    wire is_operator = key_valid && (key >= 4'hA) && (key <= 4'hD);
     
-    /*
-        As a reference, the operator coding is as follows:
-            0 -> ADD
-            1 -> SUB
-            2 -> DIV
-            3 -> MUL
-    */
+    /* Operator coding: 0 ADD, 1 SUB, 2 DIV, 3 MUL */
     always @(posedge clk) begin
-        if (rst)
+        if (rst) begin
             operator <= 2'b00;
-        else if (key_valid) begin
-            case (key)
-                4'hA: operator <= 2'b00;   // ADD
-                4'hB: operator <= 2'b01;   // SUB
-                4'hC: operator <= 2'b10;   // DIV
-                4'hD: operator <= 2'b11;   // MUL
-                default: ;              
-            endcase
+            phase    <= 1'b0;
+            a        <= {MAX_DIGITS{1'b0}};
+            b        <= {MAX_DIGITS{1'b0}};
+        end else begin
+            // Phase-based operand tracking
+            if (!phase) a <= number;
+            else        b <= number;
+
+            if (is_operator) begin
+                case (key)
+                    4'hA: operator <= 2'b00;
+                    4'hB: operator <= 2'b01;
+                    4'hC: operator <= 2'b10;
+                    4'hD: operator <= 2'b11;
+                    default: ;   // hold
+                endcase
+                phase <= 1'b1;   // A is now frozen, start building B
+            end
+        end
     end
 end
         
