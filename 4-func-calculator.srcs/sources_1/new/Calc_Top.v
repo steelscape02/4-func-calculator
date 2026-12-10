@@ -30,6 +30,11 @@ module Calc_Top(
     );
     reg [1:0] operator;
     reg [15:0] operand;
+
+    
+    wire [3:0] disp_opp;
+    wire [15:0] num_1, num_2;
+    wire [31:0] product;
     
     reg [3:0] scan_hex;
 //    reg [3:0] last_key0;
@@ -75,6 +80,9 @@ module Calc_Top(
     
     
     //operation instantiation
+    opperator_top u_opp_select (.clk(clk), .sel_opp(scan_hex), .num_1(num_1), 
+                                .num_2(num_2), .product(product), .disp_opp(disp_opp));
+    
     //cla_32 dut (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
     
     cla_32 adder_32 ();
