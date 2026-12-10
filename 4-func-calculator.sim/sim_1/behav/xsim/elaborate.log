@@ -1,18 +1,28 @@
 Vivado Simulator v2025.1.0
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_behav xil_defaultlib.tb xil_defaultlib.glbl -log elaborate.log 
+Running: C:/Xilinx/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot Calc_Top_tb_behav xil_defaultlib.Calc_Top_tb xil_defaultlib.glbl -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 16 differs from formal bit length 32 for port 'a' [C:/Users/nicho/4-func-calculator/4-func-calculator.srcs/sources_1/new/Calc_Top.v:110]
 Completed static elaboration
 Starting simulation data flow analysis
+WARNING: [XSIM 43-4328] File: C:/Users/nicho/4-func-calculator/4-func-calculator.srcs/sim_1/new/adder_tb.v Line: 66 : Sensitivity on input argument "k" of task "press_key" may never get triggered.
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.Keypad
+Compiling module xil_defaultlib.num_builder_default
+Compiling module xil_defaultlib.input_handler
+Compiling module xil_defaultlib.multiplier
+Compiling module xil_defaultlib.divider
+Compiling module xil_defaultlib.opperator_top
 Compiling module xil_defaultlib.lcu4
 Compiling module xil_defaultlib.cla4
 Compiling module xil_defaultlib.cla16_default
 Compiling module xil_defaultlib.cla_32
-Compiling module xil_defaultlib.tb
+Compiling module xil_defaultlib.Subtract32bit
+Compiling module xil_defaultlib.Calc_Top
+Compiling module xil_defaultlib.Calc_Top_tb
 Compiling module xil_defaultlib.glbl
-Built simulation snapshot tb_behav
+Built simulation snapshot Calc_Top_tb_behav

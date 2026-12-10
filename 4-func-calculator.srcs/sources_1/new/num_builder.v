@@ -25,6 +25,7 @@ module num_builder#(
     (
     input wire clk,
     input wire rst,
+    input wire clear,
     input wire [3:0] key,
     input wire backspace,
     input wire key_valid,
@@ -35,7 +36,7 @@ module num_builder#(
     localparam [MAX_DIGITS-1:0] MAX_BEFORE_SHIFT = ({MAX_DIGITS{1'b1}} - 9) / 10;
     
     always @(posedge clk) begin
-        if (rst)
+        if (rst || clear)
             number <= 0;
         else if (backspace)
             number <= number / 10;   // integer division takes care of the floor() needed for this to work

@@ -1,1 +1,61 @@
 Time resolution is 1 ps
+=== Calc_Top add/sub testbench ===
+[380000] PASS        add 0+0: 0 op 0 = 0
+[710000] FAIL INPUT  add 1+1: typed 1,1 -> handler a=11 b=0
+[710000] FAIL RESULT add 1+1: 1 op 1 expected 2, got 11
+=== Calc_Top add/sub testbench ===
+[380000] PASS        add 0+0: 0 op 0 = 0
+[710000] FAIL INPUT  add 1+1: typed 1,1 -> handler a=11 b=0
+[710000] FAIL RESULT add 1+1: 1 op 1 expected 2, got 11
+[1040000] FAIL INPUT  add 5+7: typed 5,7 -> handler a=57 b=0
+[1040000] FAIL RESULT add 5+7: 5 op 7 expected 12, got 57
+[1370000] FAIL INPUT  add 9+1: typed 9,1 -> handler a=91 b=0
+[1370000] FAIL RESULT add 9+1: 9 op 1 expected 10, got 91
+[1750000] FAIL INPUT  add 99+1: typed 99,1 -> handler a=991 b=0
+[1750000] FAIL RESULT add 99+1: 99 op 1 expected 100, got 991
+[2280000] FAIL INPUT  add 123+456: typed 123,456 -> handler a=12345 b=0
+[2280000] FAIL RESULT add 123+456: 123 op 456 expected 579, got 12345
+[2910000] FAIL INPUT  add 4-digit: typed 1000,2345 -> handler a=10002 b=0
+[2910000] FAIL RESULT add 4-digit: 1000 op 2345 expected 3345, got 10002
+[3440000] FAIL INPUT  add cross bit15: typed 32767,1 -> handler a=32767 b=0
+[3440000] FAIL RESULT add cross bit15: 32767 op 1 expected 32768, got 32767
+[3970000] FAIL INPUT  add overflow wrap: typed 65535,1 -> handler a=6553 b=0
+[3970000] FAIL RESULT add overflow wrap: 65535 op 1 expected 0, got 6553
+[4400000] FAIL INPUT  add cross byte: typed 255,1 -> handler a=2551 b=0
+[4400000] FAIL RESULT add cross byte: 255 op 1 expected 256, got 2551
+[4730000] FAIL OPER   sub 0-0: operator=00
+[4730000] PASS        sub 0-0: 0 op 0 = 0
+[5060000] FAIL INPUT  sub 9-4: typed 9,4 -> handler a=94 b=0
+[5060000] FAIL OPER   sub 9-4: operator=00
+[5060000] FAIL RESULT sub 9-4: 9 op 4 expected 5, got 94
+[5490000] FAIL INPUT  sub 100-1: typed 100,1 -> handler a=1001 b=0
+[5490000] FAIL OPER   sub 100-1: operator=00
+[5490000] FAIL RESULT sub 100-1: 100 op 1 expected 99, got 1001
+[6020000] FAIL INPUT  sub equal: typed 500,500 -> handler a=50050 b=0
+[6020000] FAIL OPER   sub equal: operator=00
+[6020000] FAIL RESULT sub equal: 500 op 500 expected 0, got 50050
+[6600000] FAIL INPUT  sub 1234-234: typed 1234,234 -> handler a=12342 b=0
+[6600000] FAIL OPER   sub 1234-234: operator=00
+[6600000] FAIL RESULT sub 1234-234: 1234 op 234 expected 1000, got 12342
+[7030000] FAIL INPUT  sub cross byte: typed 256,1 -> handler a=2561 b=0
+[7030000] FAIL OPER   sub cross byte: operator=00
+[7030000] FAIL RESULT sub cross byte: 256 op 1 expected 255, got 2561
+[7410000] FAIL INPUT  sub negative wrap: typed 5,10 -> handler a=510 b=0
+[7410000] FAIL OPER   sub negative wrap: operator=00
+[7410000] FAIL RESULT sub negative wrap: 5 op 10 expected 65531, got 510
+[7740000] FAIL INPUT  sub 0-1 wrap: typed 0,1 -> handler a=1 b=0
+[7740000] FAIL OPER   sub 0-1 wrap: operator=00
+[7740000] FAIL RESULT sub 0-1 wrap: 0 op 1 expected 65535, got 1
+--- held keys: each press should register once ---
+[10510000] FAIL INPUT  held add 12+34: typed 12,34 -> handler a=1234 b=0
+[10510000] FAIL RESULT held add 12+34: 12 op 34 expected 46, got 1234
+[13280000] FAIL INPUT  held sub 90-45: typed 90,45 -> handler a=9045 b=0
+[13280000] FAIL OPER   held sub 90-45: operator=00
+[13280000] FAIL RESULT held sub 90-45: 90 op 45 expected 45, got 9045
+--- reset mid-entry ---
+PASS        reset clears a and b
+=================================
+Tests: 21   Errors: 45
+28348846675010652405787088918478714586436
+=================================
+$finish called at time : 13580 ns : File "C:/Users/nicho/4-func-calculator/4-func-calculator.srcs/sim_1/new/adder_tb.v" Line 199

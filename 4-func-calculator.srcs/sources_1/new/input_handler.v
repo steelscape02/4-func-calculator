@@ -39,6 +39,7 @@ module input_handler #(
     num_builder builder (
         .clk(clk),
         .rst(rst),
+        .clear(is_operator),
         .key(key),
         .backspace(backspace),
         .key_valid(key_valid),

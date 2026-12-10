@@ -22,8 +22,8 @@
 
 module Calc_Top(
     input wire        clk,
-    input wire [11:0] JB,
-    input wire        btnC, //reset
+    inout wire [7:0]  JB,  
+    input wire        btnC,
     input wire [6:0]  seg,
     input wire [3:0]  an,
     input wire        dp
@@ -45,7 +45,10 @@ module Calc_Top(
 //    reg [3:0] last_key4;
 //    reg [3:0] last_key5;
     
-    wire key_press;
+    reg key_press_d;
+    always @(posedge clk) key_press_d <= key_press;
+    
+    wire key_pulse = key_press & ~key_press_d;   // 1 clk wide, once per physical press
     
     // button debounce instantiation
     Keypad keypad (
@@ -74,7 +77,7 @@ module Calc_Top(
         .clk(clk),
         .rst(btnC),
         .key(scan_hex),
-        .key_valid(key_press),
+        .key_valid(key_pulse),
         .operator(operator),
         .a(a),
         .b(b)
@@ -83,7 +86,7 @@ module Calc_Top(
     reg [15:0] result;
     wire [15:0] adder_out, sub_out, mul_out, div_out;
     wire submit;
-    assign submit = key_press && (scan_hex == 4'hF);
+    assign submit = key_pulse && (scan_hex == 4'hF);
     
     // operation select MUX
     always @ (posedge clk) begin
@@ -104,7 +107,7 @@ module Calc_Top(
     opperator_top u_opp_select (.clk(clk), .sel_opp(scan_hex), .num_1(num_1), 
                                 .num_2(num_2), .product(product), .disp_opp(disp_opp));
         
-    cla_32 adder_32 (.a(a), .b(b), .cin(0), .sum(adder_out));
+    cla_32 adder_32 (.a(a), .b(b), .cin(1'b0), .sum(adder_out));
     Subtract32bit subtract_32 (.a(a), .b(b), .diff(sub_out));
     
 endmodule
