@@ -22,7 +22,7 @@
 
 module opperator_top(
     input         clk,
-    input  [3:0]  sel_opp,        // Connect to Keypad's scan_hex or last_key0
+    input  [3:0]  sel_opp,        // Connect to Keypad's scan_hex
     input  [15:0] num_1,
     input  [15:0] num_2,
     output [31:0] product,
