@@ -39,7 +39,7 @@ module num_builder#(
             number <= 0;
         else if (backspace)
             number <= number / 10;   // integer division takes care of the floor() needed for this to work
-        else if (key_valid && number <= MAX_BEFORE_SHIFT)
+        else if (key_valid && number <= MAX_BEFORE_SHIFT && key <= 9)
             number <= number * 10 + key;         // append digit
     end
     

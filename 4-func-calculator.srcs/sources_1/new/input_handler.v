@@ -28,9 +28,11 @@ module input_handler #(
     input wire [3:0] key,
     input wire key_valid,
     output reg [1:0] operator,
-    output reg [MAX_DIGITS-1:0] number
+    output reg [MAX_DIGITS-1:0] a,
+    output reg [MAX_DIGITS-1:0] b
     );
     wire backspace;
+    reg [MAX_DIGITS-1:0] number;
     
     num_builder builder (
         .clk(clk),

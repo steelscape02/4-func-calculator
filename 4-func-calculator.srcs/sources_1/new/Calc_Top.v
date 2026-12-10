@@ -28,19 +28,34 @@ module Calc_Top(
     input wire [3:0]  an,
     input wire        dp
     );
+    reg [1:0] operator;
+    reg [15:0] operand;
     
     reg [3:0] scan_hex;
-    reg [3:0] last_key0;
-    reg [3:0] last_key1;
-    reg [3:0] last_key2;
-    reg [3:0] last_key3;
-    reg [3:0] last_key4;
-    reg [3:0] last_key5;
+//    reg [3:0] last_key0;
+//    reg [3:0] last_key1;
+//    reg [3:0] last_key2;
+//    reg [3:0] last_key3;
+//    reg [3:0] last_key4;
+//    reg [3:0] last_key5;
     
     reg key_press;
     
     // button debounce instantiation
-    Keypad keypad (.pmod_port(JB),.clk(clk),.clear(btnC));
+    Keypad keypad (
+        .pmod_port(JB),
+        .clk(clk),
+        .clear(btnC),
+        .scan_hex(scan_hex),
+//        .last_key0(last_key0),
+//        .last_key1(last_key1),
+//        .last_key2(last_key2),
+//        .last_key3(last_key3),
+//        .last_key4(last_key4),
+//        .last_key5(last_key5),
+//        .last_key6(last_key6)
+        .key_press(key_press)
+        );
     /*
     How to get buttons:
     - scan_hex is the last press, and last_key 0-5 are the 6 keys pressed previous to that
@@ -48,10 +63,20 @@ module Calc_Top(
     - Numbers should be constructed before an operation is performed
     */
     
+    // input handler instantiation
+    input_handler handler (
+        .clk(clk),
+        .rst(btnC),
+        .key(scan_hex),
+        .key_valid(key_press),
+        .operator(operator),
+        .number(operand)
+    );
     
     
     //operation instantiation
     //cla_32 dut (.a(a), .b(b), .cin(cin), .sum(sum), .cout(cout));
+    
     cla_32 adder_32 ();
     
 endmodule
