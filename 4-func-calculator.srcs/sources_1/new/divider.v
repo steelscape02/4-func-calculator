@@ -24,7 +24,7 @@ module divider(
     input             clk,
     input      [15:0] num_1,          // Dividend (A)
     input      [15:0] num_2,          // Divisor  (B)
-    output reg [31:0] final_product   // [31:19] = 0, [18:16] = 3-bit Remainder, [15:0] = Quotient
+    output reg [31:0] final_product   // [31:16] = Remainder, [15:0] = Quotient
     );
 
     integer i;
@@ -59,8 +59,8 @@ module divider(
                 end
             end
 
-            // Pack 13 zero-pad bits, 3-bit remainder, and 16-bit quotient into 32 bits
-            final_product <= {13'd0, rem[2:0], quot};
+            // P16-bit remainder, and 16-bit quotient into 32 bits
+            final_product <= {rem, quot};
         end
     end
 
